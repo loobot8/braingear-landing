@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainGear — Break any task into tiny, doable steps (ADHD-friendly)</title>
+  <meta name="description" content="Stuck before you even start? BrainGear's AI breaks any overwhelming task into 3–7 tiny micro-steps so you always know step one. Built for ADHD brains. No account, no ads." />
+  <meta name="theme-color" content="#6C5CE7" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BrainGear — Break any task into tiny, doable steps" />
+  <meta property="og:description" content="Type the thing you're avoiding. Get 3–7 concrete micro-steps in seconds. Built for ADHD and executive function. No account, no ads." />
+  <meta property="og:url" content="https://braingear.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BrainGear — ADHD Task Helper" />
+  <meta name="twitter:description" content="The hardest part isn't doing the task. It's finding step one. BrainGear finds it for you." />
+
+  <style>
+    :root {
+      --bg: #faf9ff;
+      --surface: #ffffff;
+      --ink: #1c1b2e;
+      --ink-soft: #54526a;
+      --brand: #6C5CE7;
+      --brand-deep: #5346c4;
+      --accent: #00b894;
+      --line: #ececf6;
+      --radius: 18px;
+      --shadow: 0 10px 40px -12px rgba(76, 63, 168, 0.28);
+      --maxw: 1080px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131221;
+        --surface: #1c1b2e;
+        --ink: #f3f2fb;
+        --ink-soft: #a9a7c4;
+        --line: #2a2940;
+        --shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.5);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    a { color: var(--brand); text-decoration: none; }
+
+    /* Nav */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 24px; max-width: var(--maxw); margin: 0 auto;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .logo .mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand), #a29bfe);
+      display: grid; place-items: center; color: #fff; font-size: 18px;
+    }
+    .nav-cta {
+      background: var(--ink); color: var(--bg);
+      padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 56px 0 40px; }
+    .pill {
+      display: inline-block; background: color-mix(in srgb, var(--brand) 12%, transparent);
+      color: var(--brand); font-weight: 600; font-size: 0.85rem;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08;
+      letter-spacing: -0.03em; font-weight: 850; max-width: 16ch; margin: 0 auto 20px;
+    }
+    h1 .grad { background: linear-gradient(120deg, var(--brand), #00b894); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--ink-soft); max-width: 52ch; margin: 0 auto 32px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
+    .btn-store {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: var(--bg);
+      padding: 15px 26px; border-radius: 14px; font-weight: 700; font-size: 1.02rem;
+      box-shadow: var(--shadow); transition: transform .15s ease;
+    }
+    .btn-store:hover { transform: translateY(-2px); }
+    .btn-store svg { width: 22px; height: 22px; }
+    .micro { color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* Phone mock */
+    .demo { margin: 48px auto 0; max-width: 420px; }
+    .phone {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
+      padding: 22px 20px; box-shadow: var(--shadow); text-align: left;
+    }
+    .demo-input {
+      display: flex; align-items: center; gap: 10px; background: var(--bg);
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      color: var(--ink); font-weight: 600; margin-bottom: 16px;
+    }
+    .demo-input .cursor { color: var(--ink-soft); font-weight: 400; }
+    .step {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 0;
+      border-top: 1px solid var(--line); animation: rise .5s ease both;
+    }
+    .step:nth-child(2){animation-delay:.05s}.step:nth-child(3){animation-delay:.1s}.step:nth-child(4){animation-delay:.15s}.step:nth-child(5){animation-delay:.2s}
+    @keyframes rise { from { opacity: 0; transform: translateY(8px);} to {opacity:1; transform:none;} }
+    .check { width: 22px; height: 22px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); display: grid; place-items: center; flex: none; font-size: 13px; margin-top: 2px; }
+    .step span { font-size: 0.98rem; }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .eyebrow { color: var(--brand); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; text-align: center; margin: 8px auto 36px; max-width: 20ch; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .card .ic { font-size: 26px; margin-bottom: 12px; display: block; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .card p { color: var(--ink-soft); font-size: 0.96rem; }
+
+    .steps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: s; }
+    .steps3 .card { position: relative; }
+    .steps3 .card::before { counter-increment: s; content: counter(s); position: absolute; top: 20px; right: 22px; font-weight: 850; font-size: 2rem; color: color-mix(in srgb, var(--brand) 18%, transparent); }
+
+    /* Privacy band */
+    .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .band .row { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; padding: 8px 0; }
+    .band .row div { font-weight: 600; color: var(--ink); }
+    .band .row span { color: var(--accent); margin-right: 6px; }
+
+    /* Final CTA */
+    .final { text-align: center; }
+    .final .box { background: linear-gradient(135deg, var(--brand), var(--brand-deep)); color: #fff; border-radius: 26px; padding: 52px 28px; box-shadow: var(--shadow); }
+    .final h2 { color: #fff; margin-bottom: 10px; }
+    .final p { color: rgba(255,255,255,.85); max-width: 46ch; margin: 0 auto 26px; }
+    .final .btn-store { background: #fff; color: var(--ink); }
+
+    footer { padding: 36px 0 60px; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+    footer a { color: var(--ink-soft); margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><span class="mark">⚙︎</span> BrainGear</div>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6759870701">Download</a>
+  </nav>
+
+  <header class="hero wrap">
+    <span class="pill">Built for ADHD &amp; executive function</span>
+    <h1>The hardest part isn't the task. It's finding <span class="grad">step one.</span></h1>
+    <p class="sub">Type the thing you're avoiding — "clean my apartment," "file my taxes" — and BrainGear's AI turns it into 3–7 tiny, concrete micro-steps in seconds. So you can actually start.</p>
+    <div class="cta-row">
+      <a class="btn-store" href="https://apps.apple.com/app/id6759870701">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.435 2.21-1.17 3.02-.78.86-2.05 1.52-3.1 1.44-.13-1.1.42-2.27 1.13-3.04.78-.84 2.14-1.47 3.14-1.42zM20.7 17.1c-.55 1.27-.82 1.83-1.53 2.95-.99 1.56-2.39 3.5-4.12 3.51-1.54.02-1.93-.99-4.02-.98-2.09.01-2.52 1-4.06.98-1.73-.02-3.05-1.78-4.04-3.34C-.07 16.07-.36 10.9 1.5 8.16c1.05-1.56 2.7-2.55 4.32-2.55 1.65 0 2.69 1 4.06 1 1.32 0 2.13-1 4.04-1 1.45 0 2.98.79 4.07 2.15-3.58 1.96-3 7.07.71 9.34z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+    <p class="micro" style="margin-top:14px">Free to start · No account · No ads · Your data stays on your device</p>
+
+    <div class="demo">
+      <div class="phone">
+        <div class="demo-input">✏️ &nbsp;file my taxes<span class="cursor">|</span></div>
+        <div class="step"><span class="check">✓</span><span>Find last year's tax return as a reference</span></div>
+        <div class="step"><span class="check">✓</span><span>Open your laptop and create a "Taxes" folder</span></div>
+        <div class="step"><span class="check">✓</span><span>Gather your income documents (W-2s, 1099s)</span></div>
+        <div class="step"><span class="check">✓</span><span>Log into your tax software</span></div>
+        <div class="step"><span class="check">✓</span><span>Enter income from your first document</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <p class="eyebrow">Why it works</p>
+    <h2>Designed around how your brain actually starts</h2>
+    <div class="grid">
+      <div class="card"><span class="ic">🎯</span><h3>Always a clear step one</h3><p>Every step opens with a specific action verb, so there's never a "wait, what do I do?" moment.</p></div>
+      <div class="card"><span class="ic">🧩</span><h3>The steps most apps skip</h3><p>It includes the "obvious" transitions — like "open your laptop" before "log in" — that actually trip you up.</p></div>
+      <div class="card"><span class="ic">⏱️</span><h3>Under 5 minutes each</h3><p>Quick tasks get 3 steps, bigger ones up to 7. Never an overwhelming wall of to-dos.</p></div>
+      <div class="card"><span class="ic">🎉</span><h3>A win every step</h3><p>Check off one micro-step at a time and get a little dopamine hit of progress as you go.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From overwhelmed to in-progress in seconds</h2>
+    <div class="steps3">
+      <div class="card"><h3>Type your task</h3><p>Whatever you've been putting off. One line is enough.</p></div>
+      <div class="card"><h3>Get your micro-steps</h3><p>The AI breaks it into 3–7 tiny, concrete actions instantly.</p></div>
+      <div class="card"><h3>Do one at a time</h3><p>Focus on a single step, check it off, move to the next.</p></div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap"><div class="row">
+      <div><span>✓</span>No account required</div>
+      <div><span>✓</span>No ads, ever</div>
+      <div><span>✓</span>No tracking</div>
+      <div><span>✓</span>Data stored on your device</div>
+    </div></div>
+  </div>
+
+  <section class="wrap final">
+    <div class="box">
+      <h2>Stop staring at the task. Start it.</h2>
+      <p>Join the people with ADHD who finally found a way to begin. Free to try — no sign-up, no catch.</p>
+      <a class="btn-store" href="https://apps.apple.com/app/id6759870701">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.435 2.21-1.17 3.02-.78.86-2.05 1.52-3.1 1.44-.13-1.1.42-2.27 1.13-3.04.78-.84 2.14-1.47 3.14-1.42zM20.7 17.1c-.55 1.27-.82 1.83-1.53 2.95-.99 1.56-2.39 3.5-4.12 3.51-1.54.02-1.93-.99-4.02-.98-2.09.01-2.52 1-4.06.98-1.73-.02-3.05-1.78-4.04-3.34C-.07 16.07-.36 10.9 1.5 8.16c1.05-1.56 2.7-2.55 4.32-2.55 1.65 0 2.69 1 4.06 1 1.32 0 2.13-1 4.04-1 1.45 0 2.98.79 4.07 2.15-3.58 1.96-3 7.07.71 9.34z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo" style="justify-content:center;margin-bottom:14px"><span class="mark">⚙︎</span> BrainGear</div>
+    <a href="https://braingear-api.braingeardev.workers.dev/privacy">Privacy</a>
+    <a href="https://braingear-api.braingeardev.workers.dev/support">Support</a>
+    <a href="https://apps.apple.com/app/id6759870701">App Store</a>
+    <p style="margin-top:16px">© 2026 BrainGear · Made for brains that need a hand getting started</p>
+  </footer>
+</body>
+</html>
